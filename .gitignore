@@ -1,0 +1,16 @@
+# служебное, черновики, исходники с тяжёлыми файлами и секреты — не публикуются
+.claude/
+.specify/
+node_modules/
+.venv/
+.env*
+!.env.example
+.dev.vars
+.wrangler/
+.DS_Store
+raw/
+publish-v*/
+output/
+audio/
+scripts/prep/
+scripts/ai3d/

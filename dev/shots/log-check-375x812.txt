@@ -1,0 +1,17 @@
+{
+ "url": "http://localhost:5190/?static=1",
+ "size": "375x812",
+ "fullHeight": 10176,
+ "overflow": {
+  "scrollWidth": 375,
+  "clientWidth": 375,
+  "offenders": [
+   "span. →346px"
+  ],
+  "title": "Чиккенофф: хрустящие крылышки, комбо и доставка в Бишкеке",
+  "lang": "ru"
+ },
+ "consoleErrors": [],
+ "failedRequests": [],
+ "eval": "{\"btnRight\":361,\"vw\":375,\"topbarSW\":375,\"topbarCW\":375,\"hitInTopbar\":true,\"preEnter\":false,\"h1\":9,\"railH\":252,\"tagFont\":\"11px\",\"subFont\":\"16px\",\"rollWhere\":\"ТЦ Бишкек Парк, 2 этаж, фуд-корт. С 10:00 до 22:00\",\"sitebarInert\":true}"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стенд: лента комбо</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/rail.css">
+<style>
+  :root { --c-yellow: #FFD400; --c-choc: #3A1E0F; }
+  html, body { margin: 0; height: 100%; background: #FFD400; font-family: "Golos Text", system-ui, sans-serif; }
+  .frame { position: relative; width: calc(var(--u) * 1440); height: calc(var(--u) * 1080); margin: 0 auto; overflow: hidden; outline: 1px dashed rgba(0,0,0,.2); }
+  .info { position: fixed; left: 12px; top: 12px; z-index: 5; background: rgba(255,255,255,.8); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+  @media (max-width: 820px) {
+    .frame { width: 100vw; height: 250px; margin-top: 120px; }
+  }
+</style>
+</head>
+<body>
+<div class="info" id="info">центр: …</div>
+<div class="frame" id="frame"><div class="rail" id="rail" tabindex="0" aria-label="Комбо, лента"></div></div>
+<video id="grid" src="../assets/media/combo-grid.mp4" muted loop playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+<script type="module">
+  import { createCarousel } from '../assets/js/carousel.js';
+  import { combos, extraCards } from '../assets/js/data.js';
+  const mobile = matchMedia('(max-width: 820px)');
+  const setUnit = () => {
+    const u = mobile.matches ? innerWidth / 640 : Math.min(innerWidth / 1440, innerHeight / 1080);
+    document.documentElement.style.setProperty('--u', `${u}px`);
+    return u;
+  };
+  setUnit();
+  addEventListener('resize', setUnit);
+  const cards = [...combos.map(c => ({ tile: c.tile, label: c.name, price: c.price, id: c.id })), ...extraCards.map(c => ({ tile: c.tile, label: c.name, price: c.price, badge: c.badge, id: c.id }))];
+  const poster = new Image(); poster.src = '../assets/media/combo-grid.webp';
+  const video = document.getElementById('grid');
+  video.play().catch(() => {});
+  const carousel = createCarousel({
+    rail: document.getElementById('rail'),
+    cards,
+    media: { video, poster },
+    unit: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')),
+    onSelect: (card) => { document.getElementById('info').textContent = `выбрано: ${card.label}`; },
+    onCenter: (card) => { document.getElementById('info').textContent = `центр: ${card.label}`; },
+    options: mobile.matches ? { frameWidth: 640, centerY: 213 } : {},
+  });
+  window.__carousel = carousel;
+</script>
+</body>
+</html>

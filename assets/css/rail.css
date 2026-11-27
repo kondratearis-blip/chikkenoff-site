@@ -1,0 +1,71 @@
+/* Лента карточек комбо (геометрия считает assets/js/carousel.js) */
+.rail {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rail.is-dragging { cursor: grabbing; }
+.rail-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  display: block;
+  opacity: 0;
+  transition: opacity .6s ease;
+  will-change: transform, clip-path;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.rail.is-ready .rail-card { opacity: 1; }
+.rail-card:focus { outline: none; }
+.rail-card:focus-visible .rail-card__media { outline: 4px solid var(--c-choc, #3A1E0F); outline-offset: -4px; }
+.rail-card__media {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #f3c600;
+  pointer-events: none;
+}
+.rail-card__play {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(24px, calc(var(--u, 1px) * 26));
+  height: max(24px, calc(var(--u, 1px) * 26));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(46, 26, 12, .35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+  pointer-events: none;
+}
+.rail-card__play svg { width: 42%; height: 42%; }
+.rail-card__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: max(3px, calc(var(--u, 1px) * 4)) max(8px, calc(var(--u, 1px) * 9));
+  border-radius: 999px;
+  background: var(--c-choc, #3A1E0F);
+  color: var(--c-yellow, #FFD400);
+  font: 700 max(11px, calc(var(--u, 1px) * 12)) / 1.2 "Rubik", system-ui, sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: left top;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-card { transition: none; }
+}

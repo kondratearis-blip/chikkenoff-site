@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Знак Chikkenoff: жёлтый круг с буквой Ч, как на вывеске -->
+  <circle cx="32" cy="32" r="30" fill="#FFD400"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#3A1E0F" stroke-width="3"/>
+  <path d="M18 16v12.5c0 6 4 9.5 10 9.5h8V16h8v32h-8V45.5h-9C26 45.5 19 42 19 33V16z" fill="#3A1E0F" transform="translate(1 0)"/>
+</svg>

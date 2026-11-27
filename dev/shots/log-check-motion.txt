@@ -1,0 +1,15 @@
+{
+ "url": "http://localhost:5190/",
+ "size": "1440x900",
+ "fullHeight": 8779,
+ "overflow": {
+  "scrollWidth": 1440,
+  "clientWidth": 1440,
+  "offenders": [],
+  "title": "Чиккенофф: хрустящие крылышки, комбо и доставка в Бишкеке",
+  "lang": "ru"
+ },
+ "consoleErrors": [],
+ "failedRequests": [],
+ "eval": "{\"preEnter\":false,\"alive\":true,\"letterOps\":\"111111111\",\"inlineLeft\":0,\"letterAnim\":\"letter-float\",\"badge\":[542,898],\"rays\":[[505,565],[875,935]],\"video\":true}"
+}

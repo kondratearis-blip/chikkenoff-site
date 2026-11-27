@@ -1,0 +1,15 @@
+{
+ "url": "http://localhost:5190/",
+ "size": "375x812",
+ "fullHeight": 812,
+ "overflow": {
+  "scrollWidth": 375,
+  "clientWidth": 375,
+  "offenders": [],
+  "title": "Чиккенофф: хрустящие крылышки, комбо и доставка в Бишкеке",
+  "lang": "ru"
+ },
+ "consoleErrors": [],
+ "failedRequests": [],
+ "eval": null
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стенд: игра «Сбей курочку»</title>
+  <meta name="description" content="Проверочная страница мини-игры сайта Chikkenoff. Не для публикации.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/game.css">
+  <style>
+    :root { --c-yellow: #FFD400; --c-choc: #3A1E0F; --c-orange: #F26A1B; --c-cream: #FFF4CC; }
+    body { margin: 0; background: var(--c-cream); color: var(--c-choc); font-family: "Golos Text", system-ui, sans-serif; }
+    main { padding: 12px 12px 40px; }
+    h1 { margin: 0 0 10px; font: 900 22px/1.1 "Rubik", sans-serif; }
+    p { margin: 0 0 12px; font-size: 14px; line-height: 1.4; }
+    label { display: inline-flex; gap: 6px; align-items: center; }
+    .spacer { height: 120vh; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Стенд игры «Сбей курочку»</h1>
+    <p>Модуль <code>assets/js/game.js</code> во всю ширину. <label><input type="checkbox" id="reduce"> Спокойный режим (reducedMotion)</label></p>
+    <div id="game"></div>
+    <p id="log" aria-live="polite">Итог раунда появится здесь.</p>
+    <p>Ниже пустое место: прокрутите вниз во время игры, поле должно встать на паузу.</p>
+    <div class="spacer"></div>
+  </main>
+  <script type="module">
+    import { mountGame } from '../assets/js/game.js';
+    const root = document.getElementById('game');
+    const log = document.getElementById('log');
+    const reduceBox = document.getElementById('reduce');
+    reduceBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mount() {
+      window.__chkGame = mountGame(root, {
+        reducedMotion: reduceBox.checked,
+        onFinish: (score) => { log.textContent = 'onFinish: ' + score; },
+      });
+    }
+    reduceBox.addEventListener('change', () => { window.__chkGame.destroy(); mount(); });
+    mount();
+  </script>
+</body>
+</html>

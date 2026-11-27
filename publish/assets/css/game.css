@@ -1,0 +1,227 @@
+/* Игра «Сбей курочку»: стили только для модуля assets/js/game.js, все селекторы с префиксом .chk-game.
+   Цвета берутся из переменных страницы, запасные значения на случай отдельного подключения. */
+
+.chk-game {
+  --chk-yellow: var(--c-yellow, #FFD400);
+  --chk-choc: var(--c-choc, #3A1E0F);
+  --chk-orange: var(--c-orange, #F26A1B);
+  --chk-cream: var(--c-cream, #FFF4CC);
+  position: relative;
+  color: var(--chk-choc);
+  font-family: "Golos Text", system-ui, sans-serif;
+}
+
+.chk-game *,
+.chk-game *::before,
+.chk-game *::after { box-sizing: border-box; }
+
+/* Поле: ширина контейнера, высота = min(72vh, ширина × 1,2) на телефоне, 4:3 на десктопе */
+.chk-game__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  max-height: 72vh;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--chk-yellow);
+  box-shadow: 0 10px 40px rgba(58, 30, 15, 0.14);
+  outline: none;
+}
+
+.chk-game__stage:focus-visible { box-shadow: 0 0 0 4px var(--chk-choc); }
+
+@media (min-width: 820px) {
+  .chk-game__stage {
+    aspect-ratio: 4 / 3;
+    max-height: 85vh;
+  }
+}
+
+.chk-game__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chk-game[data-state="playing"] .chk-game__canvas { cursor: none; }
+
+/* HUD: очки, время, множитель, рекорд */
+.chk-game__hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.chk-game__pill {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 0 rgba(58, 30, 15, 0.18);
+  font: 800 15px/1 "Rubik", sans-serif;
+  white-space: nowrap;
+}
+
+.chk-game__pill span {
+  font: 600 11px/1 "Golos Text", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.chk-game__pill--time {
+  margin-inline: auto;
+  background: var(--chk-choc);
+  color: var(--chk-yellow);
+  font-size: 20px;
+}
+
+.chk-game__pill--time span { opacity: 0.85; }
+
+.chk-game__pill--hot {
+  background: var(--chk-orange);
+  color: var(--chk-choc);
+}
+
+.chk-game__pill--pop { animation: chk-pop 0.3s ease-out; }
+
+@keyframes chk-pop {
+  40% { transform: scale(1.3); }
+}
+
+/* Экраны: старт, пауза, итог */
+.chk-game__screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(255, 212, 0, 0.55);
+}
+
+.chk-game__screen[hidden] { display: none; }
+
+.chk-game__panel {
+  width: min(100%, 380px);
+  padding: 22px 20px 24px;
+  border: 3px solid var(--chk-choc);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(58, 30, 15, 0.2);
+  text-align: center;
+}
+
+.chk-game__title {
+  margin: 0 0 8px;
+  font: 900 clamp(26px, 7vw, 36px)/1.05 "Rubik", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.chk-game__title--rank {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--chk-yellow);
+  font-size: 22px;
+}
+
+.chk-game__text {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.chk-game__kicker {
+  margin: 0 0 6px;
+  font: 700 12px/1 "Golos Text", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.chk-game__score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.chk-game__score b { font: 900 56px/1 "Rubik", sans-serif; }
+
+.chk-game__score span {
+  font-size: 15px;
+  opacity: 0.75;
+}
+
+.chk-game__btn {
+  display: inline-block;
+  min-width: 170px;
+  min-height: 52px;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chk-choc);
+  color: var(--chk-yellow);
+  font: 900 18px/1 "Rubik", sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s, background-color 0.12s, color 0.12s;
+}
+
+.chk-game__btn:hover {
+  background: var(--chk-orange);
+  color: var(--chk-choc);
+  transform: translateY(-1px);
+}
+
+.chk-game__btn:active { transform: scale(0.97); }
+
+.chk-game__btn:focus-visible {
+  outline: 3px solid var(--chk-orange);
+  outline-offset: 3px;
+}
+
+/* Подсказка про мышь и клавиши нужна только там, где они есть */
+.chk-game__hint {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chk-game__hint { display: block; }
+}
+
+/* Дубль счёта и времени для скринридера */
+.chk-game__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chk-game__pill--pop { animation: none; }
+  .chk-game__btn { transition: none; }
+}

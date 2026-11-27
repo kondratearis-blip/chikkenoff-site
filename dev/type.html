@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стенд: шрифты</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  body { margin: 0; padding: 32px; background: #FFD400; color: #3A1E0F; font-family: "Golos Text", system-ui, sans-serif; }
+  h1 { font: 900 88px/0.95 "Rubik"; letter-spacing: -0.03em; color: #fff; margin: 0 0 16px; }
+  h2 { font: 800 40px/1 "Rubik"; margin: 24px 0 8px; }
+  p { font-size: 20px; line-height: 1.5; max-width: 60ch; }
+  .note { font: 600 34px/1 "Caveat"; color: #3A1E0F; }
+  .mono { font-family: monospace; }
+</style>
+</head>
+<body>
+<h1>Очченнь вкусно.<br>Хрустит на весь Бишкек</h1>
+<h2>Комбо 7 за 1200 сом · Көк-Жар, ул. Көк-Жаңгак 47а/1 · Орто-Сай · Тунгуч</h2>
+<p>Крылышки, ножки, чикен, бургеры и восемь комбо. Восемь точек в Бишкеке: Орто-Сай, Бишкек Парк, ЦУМ, Азия Молл, Вефа, Ак-Ордо, Көк-Жар, Тунгуч. Доставка через Яндекс Еду.</p>
+<p class="note">Бери ведро на компанию → сюда, Доставка через Яндекс, Новинка: чикен ролл</p>
+<p class="mono" id="check"></p>
+<script>
+  // Проверка: есть ли у шрифта глифы ң ө ү (ширина в шрифте совпадает с monospace-запасным → глифа нет)
+  document.fonts.ready.then(() => {
+    const ctx = document.createElement('canvas').getContext('2d');
+    const measure = (font, ch) => { ctx.font = `40px ${font}`; return ctx.measureText(ch).width; };
+    const out = [];
+    for (const font of ['"Rubik"', '"Golos Text"', '"Caveat"']) {
+      for (const ch of ['ң', 'ө', 'ү', 'Ң', 'Ө', 'д']) {
+        const a = measure(`${font}, monospace`, ch);
+        const b = measure('monospace', ch);
+        out.push(`${font} ${ch}: ${a.toFixed(1)} vs mono ${b.toFixed(1)} ${Math.abs(a - b) < 0.01 ? 'НЕТ ГЛИФА' : 'ok'}`);
+      }
+    }
+    document.getElementById('check').innerHTML = out.join('<br>');
+  });
+</script>
+</body>
+</html>
